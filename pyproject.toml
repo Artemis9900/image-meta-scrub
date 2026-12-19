@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68,<81"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "image-meta-scrub"
+version = "1.0.0"
+description = "Lossless batch image metadata scrubbing with before/after reports and pixel verification"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "image-meta-scrub contributors" }]
+keywords = ["image", "metadata", "exif", "privacy", "pillow"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+]
+dependencies = [
+  "click>=8.1,<9",
+  "Pillow>=10.0,<14",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10"]
+
+[project.scripts]
+image-meta-scrub = "image_meta_scrub.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["image_meta_scrub*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
